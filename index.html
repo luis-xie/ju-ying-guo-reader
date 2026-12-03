@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f2ec">
+  <meta name="description" content="《巨婴国》移动端阅读页面">
+  <title>巨婴国 · 阅读</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <button class="icon-button" id="tocButton" type="button" aria-label="打开目录" aria-controls="tocPanel">☰</button>
+      <div class="book-heading"><strong>巨婴国</strong><span id="sectionName">加载中…</span></div>
+      <button class="icon-button settings-button" id="settingsButton" type="button" aria-label="阅读设置" aria-controls="settingsPanel">Aa</button>
+    </header>
+
+    <main class="reader-shell" aria-label="阅读区域">
+      <div class="reader-viewport" id="readerViewport" tabindex="0" aria-label="书籍正文，可左右翻页">
+        <article class="book-text" id="bookText"></article>
+      </div>
+      <div class="tap-zone tap-left" id="tapLeft" aria-hidden="true"></div>
+      <div class="tap-zone tap-right" id="tapRight" aria-hidden="true"></div>
+    </main>
+
+    <footer class="bottombar">
+      <button class="nav-button" id="prevButton" type="button">上一页</button>
+      <div class="page-indicator"><strong id="pageNumber">—</strong><span id="sectionNumber">—</span></div>
+      <button class="nav-button" id="nextButton" type="button">下一页</button>
+    </footer>
+  </div>
+
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="panel" id="tocPanel" aria-label="目录" hidden>
+    <div class="panel-head"><h2>目录</h2><button class="close-button" type="button" data-close>关闭</button></div>
+    <nav id="tocList" class="toc-list" aria-label="章节目录"></nav>
+    <p class="panel-note">阅读进度保存在当前浏览器中。</p>
+  </aside>
+  <aside class="panel settings-panel" id="settingsPanel" aria-label="阅读设置" hidden>
+    <div class="panel-head"><h2>阅读设置</h2><button class="close-button" type="button" data-close>关闭</button></div>
+    <div class="setting-row"><span>字号</span><div class="setting-controls"><button id="fontDown" type="button" aria-label="缩小字号">A−</button><output id="fontValue">19px</output><button id="fontUp" type="button" aria-label="放大字号">A＋</button></div></div>
+    <div class="setting-row"><span>背景</span><div class="setting-controls"><button type="button" class="theme-chip" data-theme="paper">米白</button><button type="button" class="theme-chip" data-theme="white">纯白</button><button type="button" class="theme-chip" data-theme="night">夜间</button></div></div>
+    <p class="panel-note">可左右滑动翻页，也可点击页面两侧。</p>
+  </aside>
+</body>
+</html>
